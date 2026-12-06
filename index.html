@@ -1,912 +1,428 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Djibril OUBOUZID Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0f;
-      --bg2: #0e0e14;
-      --card: #141420;
-      --card-hover: #1a1a2a;
-      --accent: #e4c87a;
-      --accent2: #c9a84c;
-      --accent-glow: rgba(228,200,122,.15);
-      --text: #a8a8b8;
-      --dim: #5a5a6e;
-      --white: #ececf0;
-      --border: rgba(255,255,255,.06);
-      --serif: 'Instrument Serif', Georgia, serif;
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Outfit', system-ui, sans-serif;
-      --transition: .4s cubic-bezier(.22,.68,0,1);
-    }
-    :root[data-theme="light"] {
-      --bg: #f7f7f2;
-      --bg2: #eeeeea;
-      --card: #ffffff;
-      --card-hover: #fafaf8;
-      --accent: #8b6914;
-      --accent2: #6d5210;
-      --accent-glow: rgba(139,105,20,.1);
-      --text: #444455;
-      --dim: #777788;
-      --white: #1a1a2e;
-      --border: rgba(0,0,0,.08);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Djibril OUBOUZID — Développeur en BUT Informatique</title>
+<meta name="description" content="Portfolio de Djibril OUBOUZID, étudiant en 2e année de BUT Informatique (parcours développement). Recherche un stage de 8 semaines minimum entre avril et août 2027 en Île-de-France.">
+<meta property="og:title" content="Djibril OUBOUZID — Portfolio">
+<meta property="og:description" content="Étudiant en BUT Informatique. Recherche un stage de développement, avril à août 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Même bleu marine que le CV, pour que le CV et le portfolio se reconnaissent.
+   Mise en page : un en-tête « disponibilité », le stage recherché, puis les projets filtrables (#web, #php, #python…). */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --sunk:#eaeff7; --line:#d8e0ec;
+  --fg:#0f1c33; --mut:#56637c; --navy:#16325c; --navy-ink:#ffffff;
+  --accent:#2563eb; --accent-soft:#e2ebfd; --ok:#13865a; --ok-soft:#dcf3e8;
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1220; --surface:#111a2c; --sunk:#16213a; --line:#24324f;
+  --fg:#e8eef9; --mut:#9aa8c2; --navy:#0d1d38; --navy-ink:#e8eef9;
+  --accent:#7aa5ff; --accent-soft:#1c2c52; --ok:#4fd19a; --ok-soft:#123a2b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --surface:#111a2c; --sunk:#16213a; --line:#24324f;
+  --fg:#e8eef9; --mut:#9aa8c2; --navy:#0d1d38; --navy-ink:#e8eef9;
+  --accent:#7aa5ff; --accent-soft:#1c2c52; --ok:#4fd19a; --ok-soft:#123a2b; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body)}
+a{color:var(--accent)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-    * { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:80px; }
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-      font-weight: 300;
-      transition: background .5s, color .5s;
-    }
-    ::selection { background: var(--accent); color: var(--bg); }
-    a { color: var(--accent); text-decoration: none; }
+/* barre de navigation */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--f-display);font-weight:700;color:var(--fg);text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-size:14.5px}
+nav a:hover{color:var(--fg);background:var(--sunk)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:15px}
+@media (max-width:720px){nav ul{display:none}}
 
-    /* NAV */
-    nav {
-      position:fixed; top:0; left:0; right:0; z-index:1000;
-      background: rgba(10,10,15,.8);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      transition: background .5s;
-    }
-    :root[data-theme="light"] nav { background: rgba(247,247,242,.9); }
-    .nav-inner {
-      max-width:1100px; margin:0 auto;
-      padding:0 32px; height:64px;
-      display:flex; align-items:center; justify-content:space-between;
-    }
-    .nav-logo { font-family:var(--serif); font-size:1.15rem; color:var(--white); }
-    .nav-logo span { color:var(--accent); }
-    .nav-links { display:flex; gap:6px; list-style:none; align-items:center; }
-    .nav-links a {
-      font-family:var(--mono); font-size:.65rem; color:var(--dim);
-      padding:6px 12px; border-radius:4px; transition:all .3s;
-      letter-spacing:.3px;
-    }
-    .nav-links a:hover, .nav-links a.active { color:var(--white); background:rgba(228,200,122,.08); }
+/* en-tête */
+.hero{background:var(--navy);color:var(--navy-ink)}
+.hero .wrap{padding-block:72px 56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:48px 40px}}
+.avail{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#4fd19a;box-shadow:0 0 0 4px rgba(79,209,154,.2)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1.02;margin:18px 0 14px}
+.hero p.lead{font-size:18.5px;max-width:52ch;opacity:.9;margin:0 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn.light{background:#fff;color:#16325c}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.line{border-color:var(--line);color:var(--fg);background:var(--surface)}
+.btn.line:hover{border-color:var(--accent)}
 
-    /* THEME TOGGLE */
-    .theme-toggle {
-      width:36px; height:36px; border-radius:50%;
-      border:1px solid var(--border); background:transparent;
-      color:var(--accent); font-size:1rem; cursor:pointer;
-      display:flex; align-items:center; justify-content:center;
-      transition: all .3s;
-    }
-    .theme-toggle:hover { background:var(--accent-glow); }
+/* fiche stage (le détail propre au sujet : la période de convention) */
+.sheet{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px}
+.sheet h2{font-size:15px;font-family:var(--f-mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:14px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px;font-size:15px}
+.sheet dt{opacity:.7}
+.sheet dd{margin:0;font-weight:500}
+.months{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--f-mono);font-size:11.5px;text-align:center}
+.months span{padding:8px 0;border-radius:6px;background:rgba(255,255,255,.08)}
+.months span.on{background:#4fd19a;color:#06281a;font-weight:600}
+.months-note{font-size:13px;opacity:.75;margin-top:8px}
 
-    /* SECTIONS */
-    section { padding:100px 32px; position:relative; }
-    .container { max-width:1100px; margin:0 auto; }
-    .section-label {
-      font-family:var(--mono); font-size:.6rem;
-      text-transform:uppercase; letter-spacing:4px;
-      color:var(--accent); margin-bottom:14px;
-      display:flex; align-items:center; gap:12px;
-    }
-    .section-label::before { content:''; width:28px; height:1px; background:var(--accent); }
-    .section-title {
-      font-family:var(--serif);
-      font-size:clamp(2.2rem,4.5vw,3.5rem);
-      color:var(--white); line-height:1.2;
-      font-weight:400; margin-bottom:20px;
-      font-style:italic;
-    }
+section{padding-block:72px}
+section h2.title{font-size:clamp(28px,3.6vw,38px);font-weight:700;margin:8px 0 12px}
+section p.intro{color:var(--mut);max-width:62ch;margin:0 0 32px}
 
-    /* HERO */
-    #hero {
-      min-height:100vh; display:flex; align-items:center;
-      padding-top:64px; position:relative; overflow:hidden;
-    }
-    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
-    .hero-content { max-width:600px; }
-    .hero-greeting { font-family:var(--mono); font-size:.75rem; color:var(--accent); margin-bottom:20px; letter-spacing:2px; }
-    .hero-name {
-      font-family:var(--serif);
-      font-size:clamp(2.8rem,5vw,4rem);
-      color:var(--white); line-height:1.1;
-      margin-bottom:10px; font-weight:400; font-style:italic;
-    }
-    .hero-name em { font-style:normal; color:var(--accent); }
-    .hero-role { font-family:var(--mono); font-size:.8rem; color:var(--dim); letter-spacing:1px; margin-bottom:28px; }
-    .hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
-    .hero-tag {
-      font-family:var(--mono); font-size:.65rem; color:var(--accent);
-      border:1px solid rgba(228,200,122,.2); padding:5px 12px;
-      border-radius:3px; background:rgba(228,200,122,.04);
-    }
-    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
-    .btn-primary {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:13px 28px; font-family:var(--mono); font-size:.7rem;
-      letter-spacing:1px; color:var(--bg); background:var(--accent);
-      border:none; border-radius:4px; cursor:pointer; text-decoration:none;
-      transition:all .3s;
-    }
-    .btn-primary:hover { background:var(--accent2); transform:translateY(-2px); }
-    .btn-outline {
-      display:inline-flex; align-items:center; gap:8px;
-      padding:13px 28px; font-family:var(--mono); font-size:.7rem;
-      letter-spacing:1px; color:var(--white); background:transparent;
-      border:1px solid var(--border); border-radius:4px;
-      cursor:pointer; text-decoration:none; transition:all .3s;
-    }
-    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+/* à propos */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+@media (max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{display:grid;gap:10px;align-content:start}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.fact b{font-weight:600;text-align:right}
 
-    /* TERMINAL */
-    .terminal {
-      background:var(--bg); border:1px solid rgba(228,200,122,.1);
-      border-radius:8px; overflow:hidden;
-      font-family:var(--mono); font-size:.8rem;
-      box-shadow:0 20px 60px rgba(0,0,0,.4);
-    }
-    .terminal-header {
-      padding:12px 16px; background:rgba(0,0,0,.03);
-      border-bottom:1px solid var(--border);
-      display:flex; align-items:center; gap:8px;
-    }
-    .terminal-dot { width:10px; height:10px; border-radius:50%; }
-    .terminal-dot.r { background:#ff5f57; }
-    .terminal-dot.y { background:#ffbd2e; }
-    .terminal-dot.g { background:#28c840; }
-    .terminal-title { font-size:.6rem; color:var(--dim); margin-left:8px; letter-spacing:1px; }
-    .terminal-body { padding:20px; min-height:200px; }
-    .terminal-line { margin-bottom:8px; line-height:1.6; }
-    .terminal-prompt { color:var(--accent); }
-    .terminal-cmd { color:var(--white); }
-    .terminal-result { color:var(--text); padding-left:16px; }
-    .terminal-cursor { display:inline-block; width:8px; height:14px; background:var(--accent); animation:blink 1s infinite; vertical-align:middle; margin-left:2px; }
-    @keyframes blink { 0%,50%{opacity:1}51%,100%{opacity:0} }
+/* projets */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.card .meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12.5px;color:var(--mut)}
+.card h3{font-size:20px;font-weight:700}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-family:var(--f-mono);font-size:12px;padding:3px 9px;border-radius:6px;background:var(--sunk);color:var(--fg)}
+.card details{border-top:1px solid var(--line);padding-top:10px;font-size:14.5px}
+.card summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:" ↓";}
+.card details[open] summary::after{content:" ↑"}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--fg)}
+.card li{margin:4px 0}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px;font-weight:600}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.card[hidden]{display:none}
 
-    /* ABOUT */
-    #about { background:var(--bg2); border-top:1px solid var(--border); }
-    .about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:start; }
-    .about-text p { color:var(--text); font-size:1.05rem; margin-bottom:16px; font-weight:300; }
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.skill h3{font-size:16px;margin-bottom:10px}
+.skill p{margin:8px 0 0;color:var(--mut);font-size:14px}
 
-    /* STATS with counters */
-    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .stat-card {
-      background:var(--bg); border:1px solid var(--border);
-      border-radius:6px; padding:24px 20px; transition:all var(--transition);
-      text-align:center;
-    }
-    .stat-card:hover { border-color:var(--accent-glow); transform:translateY(-3px); }
-    .stat-num {
-      font-family:var(--serif); font-size:2.4rem;
-      color:var(--accent); line-height:1; margin-bottom:6px;
-      font-style:italic;
-    }
-    .stat-label { font-family:var(--mono); font-size:.55rem; color:var(--dim); text-transform:uppercase; letter-spacing:2px; }
+/* parcours */
+.timeline{display:grid;gap:14px;max-width:760px}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.step .when{font-family:var(--f-mono);font-size:13.5px;color:var(--mut)}
+.step h3{font-size:18px}
+.step p{margin:4px 0 0;color:var(--mut)}
+@media (max-width:560px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
 
-    /* TIMELINE PARCOURS */
-    #parcours { border-bottom:1px solid var(--border); }
-    .timeline { position:relative; margin-top:48px; padding-left:30px; }
-    .timeline::before {
-      content:''; position:absolute; left:6px; top:0; bottom:0;
-      width:2px; background:linear-gradient(180deg, var(--accent), var(--border));
-    }
-    .timeline-item { position:relative; margin-bottom:40px; }
-    .timeline-item:last-child { margin-bottom:0; }
-    .timeline-dot {
-      position:absolute; left:-30px; top:4px;
-      width:14px; height:14px; border-radius:50%;
-      background:var(--accent); border:3px solid var(--bg);
-      box-shadow:0 0 12px rgba(228,200,122,.3);
-    }
-    .timeline-date { font-family:var(--mono); font-size:.65rem; color:var(--accent); letter-spacing:2px; margin-bottom:6px; }
-    .timeline-item h3 { font-family:var(--serif); font-size:1.3rem; color:var(--white); font-style:italic; margin-bottom:4px; }
-    .timeline-lieu { font-family:var(--mono); font-size:.72rem; color:var(--dim); margin-bottom:8px; }
-    .timeline-item p { color:var(--text); font-size:.9rem; }
-
-    /* SKILLS */
-    #skills { background:var(--bg2); border-top:1px solid var(--border); }
-    .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:48px; }
-    .skill-card {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:6px; padding:30px 24px; transition:all var(--transition);
-    }
-    .skill-card:hover { border-color:rgba(228,200,122,.1); transform:translateY(-4px); }
-    .skill-icon { font-size:1.2rem; margin-bottom:16px; color:var(--accent); }
-    .skill-card h3 {
-      font-family:var(--serif); font-size:1.15rem;
-      color:var(--white); font-style:italic; margin-bottom:18px;
-    }
-    .sk-item {
-      font-family:var(--mono); font-size:.85rem; color:var(--text);
-      padding:9px 0; border-bottom:1px solid var(--border); transition:color .3s;
-    }
-    .sk-item:last-child { border-bottom:none; }
-    .sk-item:hover { color:var(--white); }
-    .sk-sub { font-family:var(--mono); font-size:.6rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent); margin:8px 0 4px; }
-
-    /* SAVOIR-ETRE */
-    #savoiretre { border-bottom:1px solid var(--border); }
-    .se-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:48px; }
-
-    
-    /* COMPETENCES BLOCKS */
-    .comp-blocks { margin-top:48px; }
-    .comp-block {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:8px; padding:30px 28px; margin-bottom:18px;
-      transition:all var(--transition);
-    }
-    .comp-block:hover { border-color:rgba(228,200,122,.1); }
-    .comp-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
-    .comp-icon { color:var(--accent); font-size:1rem; }
-    .comp-header h3 { font-family:var(--serif); font-size:1.2rem; color:var(--white); font-style:italic; }
-    .comp-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .comp-item { padding:14px 0; border-bottom:1px solid var(--border); }
-    .comp-item:last-child { border-bottom:none; }
-    .comp-name { font-family:var(--mono); font-size:.85rem; color:var(--white); margin-bottom:4px; font-weight:500; }
-    .comp-desc { font-family:var(--sans); font-size:.85rem; color:var(--dim); line-height:1.6; }
-    .comp-tags { display:flex; flex-wrap:wrap; gap:10px; }
-    .comp-tag {
-      font-family:var(--mono); font-size:.75rem; color:var(--accent);
-      border:1px solid rgba(228,200,122,.2); padding:8px 16px;
-      border-radius:4px; background:rgba(228,200,122,.04);
-      transition:all .3s;
-    }
-    .comp-tag:hover { background:rgba(228,200,122,.1); }
-    .comp-qualities { display:flex; flex-direction:column; gap:8px; }
-    .comp-q { font-family:var(--mono); font-size:.82rem; color:var(--text); display:flex; align-items:center; gap:8px; }
-    .comp-q-icon { color:var(--accent); font-size:.7rem; }
-    .comp-langues { }
-    .langues-row { display:flex; gap:24px; flex-wrap:wrap; }
-    .langue-item { display:flex; align-items:center; gap:12px; }
-    .langue-name { font-family:var(--mono); font-size:.9rem; color:var(--white); }
-    .langue-level {
-      font-family:var(--mono); font-size:.65rem; color:var(--accent);
-      border:1px solid rgba(228,200,122,.2); padding:4px 12px;
-      border-radius:3px; background:rgba(228,200,122,.04);
-    }
-
-    /* CAROUSEL PROJECTS */
-    .carousel-wrapper { margin-top:48px; position:relative; overflow:hidden; }
-    .carousel-track {
-      display:flex; transition:transform .5s cubic-bezier(.22,.68,0,1);
-    }
-    .carousel-card {
-      min-width:100%; padding:40px 36px;
-      background:var(--card); border:1px solid var(--border);
-      border-radius:8px; position:relative; cursor:pointer;
-      transition:all var(--transition); box-sizing:border-box;
-    }
-    .carousel-card:hover { border-color:rgba(228,200,122,.15); }
-    .carousel-card .project-num { font-family:var(--serif); font-size:4rem; color:rgba(228,200,122,.04); position:absolute; top:10px; right:24px; font-style:italic; }
-    .carousel-card .project-tag { font-family:var(--mono); font-size:.65rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent); margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid rgba(228,200,122,.1); display:inline-block; }
-    .carousel-card h3 { font-family:var(--serif); font-size:1.5rem; color:var(--white); font-style:italic; margin-bottom:12px; }
-    .carousel-card p { color:var(--dim); font-size:1rem; line-height:1.8; max-width:650px; }
-    .carousel-card .project-techs { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
-    .carousel-card .project-techs span { font-family:var(--mono); font-size:.65rem; color:var(--text); background:rgba(255,255,255,.03); border:1px solid var(--border); padding:5px 12px; border-radius:3px; }
-    .carousel-card .project-link { font-family:var(--mono); font-size:.7rem; color:var(--accent); margin-top:18px; display:inline-block; }
-    .carousel-nav {
-      display:flex; align-items:center; justify-content:center;
-      gap:16px; margin-top:24px;
-    }
-    .carousel-btn {
-      width:40px; height:40px; border-radius:50%;
-      border:1px solid var(--border); background:var(--card);
-      color:var(--accent); font-size:1rem; cursor:pointer;
-      transition:all .3s; display:flex; align-items:center; justify-content:center;
-    }
-    .carousel-btn:hover { border-color:var(--accent); background:rgba(228,200,122,.08); }
-    .carousel-dots { display:flex; gap:8px; }
-    .carousel-dot {
-      width:8px; height:8px; border-radius:50%;
-      background:var(--border); transition:all .3s; cursor:pointer;
-    }
-    .carousel-dot.active { background:var(--accent); width:24px; border-radius:4px; }
-
-    /* CONTACT CARDS */
-    .contact-cards {
-      display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
-    }
-    .contact-card {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:8px; padding:32px 24px;
-      text-align:center; text-decoration:none;
-      transition:all var(--transition);
-    }
-    .contact-card:hover {
-      border-color:rgba(228,200,122,.15);
-      transform:translateY(-5px);
-      box-shadow:0 12px 40px rgba(0,0,0,.2);
-    }
-    .cc-icon {
-      font-size:1.6rem; margin-bottom:14px;
-      width:50px; height:50px; border-radius:50%;
-      background:rgba(228,200,122,.06); border:1px solid rgba(228,200,122,.12);
-      display:flex; align-items:center; justify-content:center;
-      margin:0 auto 14px; color:var(--accent);
-    }
-    .cc-label { font-family:var(--mono); font-size:.6rem; text-transform:uppercase; letter-spacing:2px; color:var(--dim); margin-bottom:6px; }
-    .cc-value { font-family:var(--mono); font-size:.78rem; color:var(--accent); }
-
-    @media(max-width:900px) {
-      .comp-row { grid-template-columns:1fr; }
-      .contact-cards { grid-template-columns:1fr; }
-    }
-
-/* CAROUSEL replaces BENTO */
-    #projects { background:var(--bg2); border-top:1px solid var(--border); }
-
-    /* CV */
-    #cv { border-bottom:1px solid var(--border); }
-    .cv-embed { margin-top:36px; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:24px; }
-    .cv-embed iframe { width:100%; height:600px; border:none; border-radius:4px; }
-    .cv-actions { display:flex; gap:14px; justify-content:center; margin-top:20px; }
-
-    /* CONTACT */
-    #contact { background:var(--bg2); border-top:1px solid var(--border); }
-    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:48px; }
-    .contact-text p { color:var(--text); font-size:1rem; margin-bottom:24px; line-height:1.8; }
-    .contact-links { display:flex; flex-direction:column; gap:10px; }
-    .contact-link {
-      display:flex; align-items:center; gap:14px;
-      padding:16px 20px; background:var(--card);
-      border:1px solid var(--border); border-radius:6px;
-      transition:all .3s; text-decoration:none;
-    }
-    .contact-link:hover { border-color:rgba(228,200,122,.12); transform:translateX(4px); }
-    .contact-icon {
-      width:36px; height:36px; border-radius:4px;
-      background:rgba(228,200,122,.06); display:flex;
-      align-items:center; justify-content:center;
-      font-size:.8rem; border:1px solid rgba(228,200,122,.1);
-      color:var(--accent);
-    }
-    .contact-label { font-family:var(--mono); font-size:.55rem; text-transform:uppercase; letter-spacing:2px; color:var(--dim); }
-    .contact-value { font-family:var(--mono); font-size:.72rem; color:var(--accent); }
-    .form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
-    .form-group label { font-family:var(--mono); font-size:.6rem; text-transform:uppercase; letter-spacing:2px; color:var(--dim); }
-    .form-group input, .form-group textarea {
-      font-family:var(--sans); font-size:.9rem; color:var(--text);
-      background:var(--card); border:1px solid var(--border);
-      border-radius:4px; padding:12px 14px; outline:none; transition:all .3s;
-    }
-    .form-group input:focus, .form-group textarea:focus { border-color:var(--accent); }
-    .form-group textarea { resize:vertical; min-height:100px; }
-
-    /* MODAL */
-    .modal {
-      display:none; position:fixed; inset:0;
-      background:rgba(0,0,0,.88); z-index:2000;
-      overflow-y:auto; padding:40px 20px;
-      backdrop-filter:blur(10px);
-    }
-    .modal.open { display:flex; justify-content:center; align-items:flex-start; }
-    .modal-content {
-      background:var(--card); border:1px solid var(--border);
-      border-radius:10px; max-width:800px; width:100%;
-      padding:48px 40px; position:relative; margin-top:40px;
-    }
-    .modal-close {
-      position:absolute; top:16px; right:20px;
-      background:none; border:none; color:var(--accent);
-      font-size:1.4rem; cursor:pointer;
-    }
-    .modal-title { font-family:var(--serif); font-size:1.8rem; color:var(--white); font-style:italic; margin-bottom:6px; }
-    .modal-subtitle { font-family:var(--mono); font-size:.7rem; color:var(--accent); letter-spacing:1px; margin-bottom:24px; }
-    .modal-bullet { color:var(--text); font-size:.95rem; line-height:1.8; padding-left:20px; margin-bottom:8px; }
-    .modal-bullet::before { content:'→'; color:var(--accent); margin-right:10px; margin-left:-20px; }
-    .modal-techs { display:flex; gap:8px; flex-wrap:wrap; margin-top:24px; }
-    .modal-techs span {
-      font-family:var(--mono); font-size:.65rem; color:var(--accent);
-      border:1px solid rgba(228,200,122,.2); padding:5px 12px;
-      border-radius:3px; background:rgba(228,200,122,.04);
-    }
-
-    /* FOOTER */
-    footer { padding:30px 32px; text-align:center; border-top:1px solid var(--border); }
-    footer p { font-family:var(--mono); font-size:.6rem; color:var(--dim); letter-spacing:1px; }
-
-    /* ANIMATIONS */
-    .fade-up { opacity:0; transform:translateY(30px); transition:opacity .8s var(--transition), transform .8s var(--transition); }
-    .fade-up.visible { opacity:1; transform:translateY(0); }
-    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
-
-    /* RESPONSIVE */
-    @media(max-width:900px) {
-      .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:40px; }
-      .bento-grid .project-card:first-child { grid-column:1; display:block; }
-      .skills-grid,.se-grid,.bento-grid { grid-template-columns:1fr; }
-    }
-    @media(max-width:680px) {
-      section { padding:80px 20px; }
-      .nav-links a { font-size:.55rem; padding:5px 8px; }
-      .stats-grid { grid-template-columns:1fr 1fr; }
-      .terminal { font-size:.7rem; }
-    }
-  </style>
+/* cv et contact */
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.cvbox{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ct{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:4px}
+.ct small{font-family:var(--f-mono);font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ct span,.ct a{font-weight:600;overflow-wrap:anywhere}
+.copy{justify-self:start;border:1px solid var(--line);background:var(--sunk);color:var(--fg);border-radius:8px;padding:3px 10px;font-size:13px;cursor:pointer;margin-top:4px}
+footer{padding-block:28px;color:var(--mut);font-size:14px}
+</style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <div class="nav-logo">djibril<span>.</span></div>
-      <ul class="nav-links">
-        <li><a href="#hero" class="active">accueil</a></li>
-        <li><a href="#about">à propos</a></li>
-        <li><a href="#parcours">parcours</a></li>
-        <li><a href="#skills">compétences</a></li>
-        <li><a href="#projects">projets</a></li>
-        <li><a href="#cv">cv</a></li>
-        <li><a href="#contact">contact</a></li>
-        <li><button class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">☀</button></li>
-      </ul>
-    </div>
-  </nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">djibril<span>.</span>oubouzid</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#stage">Le stage</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <button class="theme" id="theme" type="button" aria-label="Changer de thème">◐</button>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <p class="hero-greeting fade-up">bonjour, je suis</p>
-          <h1 class="hero-name fade-up d1">Djibril<br><em>OUBOUZID</em></h1>
-          <p class="hero-role fade-up d2">étudiant en but informatique — recherche alternance / stage</p>
-          <div class="hero-tags fade-up d2">
-            <span class="hero-tag">Alternance 2 ans</span>
-            <span class="hero-tag">1 sem. entreprise / 1 sem. école</span>
-            <span class="hero-tag">Île-de-France</span>
-          </div>
-          <div class="hero-actions fade-up d3">
-            <a href="#projects" class="btn-primary">→ mes projets</a>
-            <a href="#cv" class="btn-outline">cv</a>
-            <a href="#contact" class="btn-outline">contact</a>
-          </div>
-        </div>
-        <div class="terminal fade-up d3">
-          <div class="terminal-header">
-            <div class="terminal-dot r"></div>
-            <div class="terminal-dot y"></div>
-            <div class="terminal-dot g"></div>
-            <span class="terminal-title">djibril@portfolio ~</span>
-          </div>
-          <div class="terminal-body" id="termBody"></div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="avail"><i></i>Disponible pour un stage · avril → août 2027</span>
+        <h1>Djibril OUBOUZID</h1>
+        <p class="lead">Étudiant en 2<sup>e</sup> année de BUT Informatique, parcours développement, à l'IUT de Marne-la-Vallée. Je conçois des applications web en PHP et en JavaScript, avec des bases de données solides et un vrai souci de la sécurité.</p>
+        <div class="cta">
+          <a class="btn light" href="#projets">Voir mes projets</a>
+          <a class="btn ghost" href="cv/OUBOUZID-Djibril-CV.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
+          <a class="btn ghost" href="#contact">Me contacter</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text fade-up">
-          <div class="section-label">à propos</div>
-          <h2 class="section-title">Qui suis-je</h2>
-          <p>Actuellement en première année de BUT Informatique à l'Université Gustave Eiffel, j'ai développé des compétences en programmation, développement web, bases de données et algorithmique à travers plusieurs projets académiques concrets.</p>
-          <p>Titulaire d'un Baccalauréat STI2D spécialité SIN obtenu avec mention Bien, je suis passionné par les nouvelles technologies et le développement de jeux vidéo. Mon objectif est clair : réussir mon cursus tout en acquérant une expérience professionnelle solide.</p>
-          <p>Déterminé et motivé, je suis activement à la recherche d'une alternance ou d'un stage en informatique à partir de septembre 2026. Je souhaite intégrer une équipe où je pourrai mettre en pratique mes compétences techniques, approfondir mes connaissances et contribuer concrètement aux projets de l'entreprise.</p>
+      <aside class="sheet" id="stage" aria-labelledby="stage-t">
+        <h2 id="stage-t">Le stage que je recherche</h2>
+        <dl>
+          <dt>Type</dt><dd>Stage (pas d'alternance)</dd>
+          <dt>Durée</dt><dd>8 semaines minimum</dd>
+          <dt>Période</dt><dd>d'avril à fin août 2027</dd>
+          <dt>Cadre</dt><dd>Stage de S4, convention avec l'IUT</dd>
+          <dt>Domaines</dt><dd>Développement web et applicatif, bases de données, tests ; réseaux et systèmes</dd>
+          <dt>Lieu</dt><dd>Île-de-France · j'habite Montfermeil (93)</dd>
+        </dl>
+        <div class="months" aria-label="Période possible : avril à août 2027">
+          <span class="on">avr.</span><span class="on">mai</span><span class="on">juin</span><span class="on">juil.</span><span class="on">août</span>
         </div>
-        <div class="stats-grid fade-up d2">
-          <div class="stat-card"><div class="stat-num" data-count="5">0</div><div class="stat-label">Projets réalisés</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="5">0</div><div class="stat-label">Langages étudiés</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="3">0</div><div class="stat-label">Langues parlées</div></div>
-          <div class="stat-card"><div class="stat-num" data-count="8">0</div><div class="stat-label">Logiciels maîtrisés</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PARCOURS TIMELINE -->
-  <section id="parcours">
-    <div class="container">
-      <div class="fade-up">
-        <div class="section-label">formation</div>
-        <h2 class="section-title">Parcours</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item fade-up d1">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2025 — 2028</div>
-          <h3>BUT Informatique</h3>
-          <p class="timeline-lieu">IUT Gustave Eiffel — Champs-sur-Marne</p>
-          <p>Programmation, développement web, bases de données, algorithmique, systèmes et réseaux.</p>
-        </div>
-        <div class="timeline-item fade-up d2">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2023 — 2025</div>
-          <h3>Baccalauréat STI2D</h3>
-          <p class="timeline-lieu">Lycée Gustave Eiffel — Gagny · Spécialité SIN · Mention Bien</p>
-          <p>Systèmes d'Information et Numérique. Formation technologique orientée informatique et systèmes numériques.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPETENCES -->
-  <section id="skills">
-    <div class="container">
-      <div class="fade-up">
-        <div class="section-label">compétences</div>
-        <h2 class="section-title">Mes atouts</h2>
-      </div>
-
-      <!-- Compétences techniques avec descriptions -->
-      <div class="comp-blocks">
-        <div class="comp-block fade-up d1">
-          <div class="comp-header">
-            <span class="comp-icon">◆</span>
-            <h3>Compétences techniques</h3>
-          </div>
-          <div class="comp-items">
-            <div class="comp-item">
-              <div class="comp-name">Développement Web</div>
-              <div class="comp-desc">HTML5, CSS3, JavaScript — Création de sites responsives et accessibles</div>
-            </div>
-            <div class="comp-item">
-              <div class="comp-name">Programmation</div>
-              <div class="comp-desc">Python, Java, C — Développement orienté objet, algorithmique et structures de données</div>
-            </div>
-            <div class="comp-item">
-              <div class="comp-name">Bases de données</div>
-              <div class="comp-desc">SQL, PostgreSQL, MariaDB — Modélisation MCD/MLD, requêtes complexes, sécurité</div>
-            </div>
-            <div class="comp-item">
-              <div class="comp-name">Réseaux & Systèmes</div>
-              <div class="comp-desc">Linux/Debian, DHCP, TCP/IP — Configuration serveurs, analyse Wireshark</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="comp-row">
-          <div class="comp-block fade-up d2">
-            <div class="comp-header">
-              <span class="comp-icon">◆</span>
-              <h3>Logiciels & Outils</h3>
-            </div>
-            <div class="comp-tags">
-              <span class="comp-tag">VS Code</span>
-              <span class="comp-tag">Eclipse</span>
-              <span class="comp-tag">Figma</span>
-              <span class="comp-tag">phpMyAdmin</span>
-              <span class="comp-tag">PostgreSQL</span>
-              <span class="comp-tag">Wireshark</span>
-              <span class="comp-tag">Netkit</span>
-              <span class="comp-tag">Linux / Debian</span>
-              <span class="comp-tag">LibreOffice</span>
-            </div>
-          </div>
-
-          <div class="comp-block fade-up d3">
-            <div class="comp-header">
-              <span class="comp-icon">◆</span>
-              <h3>Soft Skills</h3>
-            </div>
-            <div class="comp-qualities">
-              <div class="comp-q"><span class="comp-q-icon">→</span> Rigueur & sens du détail</div>
-              <div class="comp-q"><span class="comp-q-icon">→</span> Esprit d'analyse & résolution de problèmes</div>
-              <div class="comp-q"><span class="comp-q-icon">→</span> Esprit d'équipe & communication</div>
-              <div class="comp-q"><span class="comp-q-icon">→</span> Curiosité & apprentissage rapide</div>
-              <div class="comp-q"><span class="comp-q-icon">→</span> Adaptabilité & polyvalence</div>
-              <div class="comp-q"><span class="comp-q-icon">→</span> Ponctualité & respect des délais</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="comp-block comp-langues fade-up d4">
-          <div class="comp-header">
-            <span class="comp-icon">◆</span>
-            <h3>Langues</h3>
-          </div>
-          <div class="langues-row">
-            <div class="langue-item"><span class="langue-name">Français</span><span class="langue-level">Maternelle</span></div>
-            <div class="langue-item"><span class="langue-name">Anglais</span><span class="langue-level">B1</span></div>
-            <div class="langue-item"><span class="langue-name">Espagnol</span><span class="langue-level">Débutant</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS BENTO -->
-  <section id="projects">
-    <div class="container">
-      <div class="fade-up">
-        <div class="section-label">projets</div>
-        <h2 class="section-title">Réalisations</h2>
-      </div>
-      <div class="carousel-wrapper">
-        <div class="carousel-track" id="carouselTrack">
-          <div class="carousel-card" onclick="openProject('dhcp')">
-            <div class="project-num">01</div>
-            <div class="project-tag">Réseaux · Linux</div>
-            <h3>SAE Réseaux — Serveur DHCP</h3>
-            <p>Installation et configuration d'un serveur DHCP sous Linux avec Netkit. Topologie réseau complète, analyse des échanges avec Wireshark.</p>
-            <div class="project-techs"><span>Linux</span><span>DHCP</span><span>Netkit</span><span>Wireshark</span></div>
-            <div class="project-link">→ voir le détail</div>
-          </div>
-          <div class="carousel-card" onclick="openProject('medical')">
-            <div class="project-num">02</div>
-            <div class="project-tag">BDD · Sécurité</div>
-            <h3>Centre Médical — Gestion des dépôts</h3>
-            <p>Base de données PostgreSQL avec sécurité complète : bcrypt, CSRF, injection SQL. Déploiement serveur universitaire.</p>
-            <div class="project-techs"><span>PostgreSQL</span><span>Sécurité</span><span>SQL</span></div>
-            <div class="project-link">→ voir le détail</div>
-          </div>
-          <div class="carousel-card" onclick="openProject('bdd')">
-            <div class="project-num">03</div>
-            <div class="project-tag">Base de données</div>
-            <h3>Projet BDD Relationnelle</h3>
-            <p>Modélisation MCD/MLD, contraintes d'intégrité, requêtes SQL complexes via phpMyAdmin.</p>
-            <div class="project-techs"><span>SQL</span><span>MCD</span><span>MLD</span></div>
-            <div class="project-link">→ voir le détail</div>
-          </div>
-          <div class="carousel-card" onclick="openProject('unesco')">
-            <div class="project-num">04</div>
-            <div class="project-tag">Web · UNESCO</div>
-            <h3>Projet UNESCO — Muraille de Chine</h3>
-            <p>Site web responsive et accessible en HTML5, CSS3, JavaScript. Maquettes UI/UX sur Figma, méthode agile.</p>
-            <div class="project-techs"><span>HTML5</span><span>CSS3</span><span>JS</span><span>Figma</span></div>
-            <div class="project-link">→ voir le détail</div>
-          </div>
-        </div>
-        <div class="carousel-nav">
-          <button class="carousel-btn" onclick="slideCarousel(-1)">←</button>
-          <div class="carousel-dots" id="carouselDots"></div>
-          <button class="carousel-btn" onclick="slideCarousel(1)">→</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CV -->
-  <section id="cv">
-    <div class="container">
-      <div class="fade-up">
-        <div class="section-label">curriculum</div>
-        <h2 class="section-title">Mon CV</h2>
-      </div>
-      <div class="cv-embed fade-up d1">
-        <iframe src="cv.pdf" title="CV Djibril OUBOUZID" style="width:100%;height:700px;border:none;border-radius:6px;background:var(--card)"></iframe>
-        <div class="cv-actions">
-          <a href="cv.pdf" download="CV_DJIBRIL_OUBOUZID.pdf" class="btn-primary">→ télécharger le cv</a>
-          <a href="cv.pdf" target="_blank" class="btn-outline">ouvrir en plein écran</a>
-        </div>
-      </div>
-      <p style="font-family:var(--mono);font-size:.7rem;color:var(--dim);text-align:center;margin-top:12px">Si le CV ne s'affiche pas, cliquez sur "ouvrir en plein écran" ou téléchargez-le.</p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="fade-up">
-        <div class="section-label">contact</div>
-        <h2 class="section-title">Échangeons</h2>
-      </div>
-      <div class="fade-up d1" style="width:100%">
-          <div class="contact-text" style="text-align:center;max-width:500px;margin:0 auto 40px">
-            <p>Une opportunité d'alternance, un stage ou simplement envie d'échanger ?</p>
-          </div>
-          <div class="contact-cards">
-            <a href="mailto:djibril.obz@gmail.com" class="contact-card fade-up d1">
-              <div class="cc-icon">✉</div>
-              <div class="cc-label">Email</div>
-              <div class="cc-value">djibril.obz@gmail.com</div>
-            </a>
-            <a href="tel:0660802618" class="contact-card fade-up d2">
-              <div class="cc-icon">☎</div>
-              <div class="cc-label">Téléphone</div>
-              <div class="cc-value">06 60 80 26 18</div>
-            </a>
-            <a href="#" class="contact-card fade-up d3">
-              <div class="cc-icon">in</div>
-              <div class="cc-label">LinkedIn</div>
-              <div class="cc-value">Djibril OUBOUZID</div>
-            </a>
-          </div>
-      </div>
-    </div>
-  </section>
-
-  <footer><p>© 2025 — Djibril OUBOUZID</p></footer>
-
-  <!-- MODAL -->
-  <div id="projectModal" class="modal" onclick="if(event.target===this)closeProject()">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeProject()">✕</button>
-      <div id="modalBody"></div>
+        <p class="months-note">Dates exactes à caler avec l'entreprise dans cette fenêtre.</p>
+      </aside>
     </div>
   </div>
 
-  <script>
-    // SCROLL ANIMATIONS
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-    }, {threshold:.12});
-    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  <section>
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">À propos</span>
+        <h2 class="title">Un développeur qui aime comprendre ce qu'il construit</h2>
+        <p>Depuis mon entrée en BUT Informatique en 2025, j'ai mené des projets complets : une application web PHP sécurisée pour un centre médical, des jeux en Python, un site accessible pour un projet UNESCO, une base de données relationnelle et la configuration d'un serveur réseau sous Linux.</p>
+        <p>Titulaire d'un bac STI2D spécialité SIN avec mention Bien, je suis rigoureux, curieux et à l'aise en équipe. Je cherche un stage pour travailler sur du code réel, apprendre les pratiques d'une équipe et livrer quelque chose d'utile.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>Formation</span><b>BUT Informatique, 2<sup>e</sup> année</b></div>
+        <div class="fact"><span>Établissement</span><b>IUT de Marne-la-Vallée, Université Gustave Eiffel</b></div>
+        <div class="fact"><span>Langues</span><b>Français · Anglais B1 · Espagnol débutant</b></div>
+        <div class="fact"><span>Localisation</span><b>Montfermeil (93)</b></div>
+      </div>
+    </div>
+  </section>
 
-    // ACTIVE NAV
-    const secs = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      secs.forEach(s => { if(scrollY >= s.offsetTop - 120) current = s.id; });
-      navLinks.forEach(l => { if(l.getAttribute('href')) l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
-    });
+  <section id="projets" class="band">
+    <div class="wrap">
+      <span class="eyebrow">Projets</span>
+      <h2 class="title">Ce que j'ai réalisé</h2>
+      <p class="intro">Projets universitaires et personnels. Filtre par domaine ; le code est en ligne quand le dépôt est public.</p>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filtrer les projets">
+        <button class="chip" type="button" data-f="tous" aria-pressed="true">Tous</button>
+        <button class="chip" type="button" data-f="web" aria-pressed="false">Web</button>
+        <button class="chip" type="button" data-f="php" aria-pressed="false">PHP</button>
+        <button class="chip" type="button" data-f="securite" aria-pressed="false">Sécurité</button>
+        <button class="chip" type="button" data-f="bdd" aria-pressed="false">Bases de données</button>
+        <button class="chip" type="button" data-f="python" aria-pressed="false">Python</button>
+        <button class="chip" type="button" data-f="reseau" aria-pressed="false">Réseaux</button>
+      </div>
+      <div class="grid" id="grid">
 
-    // COUNTER ANIMATION
-    const counterObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if(e.isIntersecting) {
-          const el = e.target;
-          const target = parseInt(el.dataset.count);
-          let current = 0;
-          const step = Math.ceil(target / 30);
-          const timer = setInterval(() => {
-            current += step;
-            if(current >= target) { current = target; clearInterval(timer); }
-            el.textContent = current + (target >= 5 ? '+' : '');
-          }, 40);
-          counterObs.unobserve(el);
-        }
-      });
-    }, {threshold:.5});
-    document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+        <!-- PROJET À COMPLÉTER : Portail monétique (UG monétique). Décommenter une fois les informations confirmées.
+        <article class="card feat" data-k="web php bdd">
+          <div class="meta"><span>Projet de groupe</span><span>2026</span></div>
+          <h3>Portail monétique — UG Monétique</h3>
+          <p>…</p>
+          <div class="links"><a href="…" target="_blank" rel="noopener">Voir le projet</a></div>
+        </article>
+        -->
 
-    // TERMINAL ANIMATION
-    const termLines = [
-      {prompt:'$ ', cmd:'whoami', result:'Djibril OUBOUZID'},
-      {prompt:'$ ', cmd:'cat formation.txt', result:'BUT Informatique — Université Gustave Eiffel'},
-      {prompt:'$ ', cmd:'ls skills/', result:'Python  Java  C  HTML/CSS  JavaScript  SQL'},
-      {prompt:'$ ', cmd:'cat objectif.txt', result:'Alternance / Stage en développement & informatique'},
-      {prompt:'$ ', cmd:'echo $STATUS', result:'🟢 Disponible — Alternance / Stage sept. 2026'},
-    ];
-    let lineIdx=0, charIdx=0, phase='cmd';
-    const termBody = document.getElementById('termBody');
+        <article class="card feat" data-k="web php securite bdd">
+          <div class="meta"><span>SAE 2.04 · en binôme</span><span>mars → mai 2026</span></div>
+          <h3>Centre médical — gestion des dépôts de biens</h3>
+          <p>Application web qui suit les objets de valeur déposés par les patients d'un centre médical, avec deux rôles (agent et responsable) et une traçabilité complète.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Back-end en PHP 8, base PostgreSQL : schéma relationnel, contraintes d'intégrité, index</li>
+              <li>Sécurité : mots de passe hachés (bcrypt), protection CSRF, requêtes préparées contre l'injection SQL, sessions et rôles</li>
+              <li>Transactions (BEGIN / COMMIT / ROLLBACK) et verrouillage SELECT … FOR UPDATE pour les accès concurrents</li>
+              <li>Inventaire validé par un responsable, restitution aux patients ou ayants droit, journal d'audit</li>
+              <li>Déploiement sur le serveur de l'université</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">PHP 8</span><span class="tag">PostgreSQL</span><span class="tag">bcrypt</span><span class="tag">CSRF</span><span class="tag">SQL</span></div>
+          <div class="links"><a href="https://github.com/Skerious/SAE-Centre-Medical" target="_blank" rel="noopener">Voir le code ↗</a></div>
+        </article>
 
-    function typeTerm() {
-      if(lineIdx >= termLines.length) {
-        // Add blinking cursor at end
-        const cursor = document.createElement('span');
-        cursor.className = 'terminal-cursor';
-        termBody.lastChild.appendChild(cursor);
-        return;
-      }
-      const line = termLines[lineIdx];
-      if(phase === 'cmd') {
-        if(charIdx === 0) {
-          const div = document.createElement('div');
-          div.className = 'terminal-line';
-          div.innerHTML = '<span class="terminal-prompt">' + line.prompt + '</span><span class="terminal-cmd"></span>';
-          termBody.appendChild(div);
-        }
-        const cmdSpan = termBody.lastChild.querySelector('.terminal-cmd');
-        cmdSpan.textContent = line.cmd.substring(0, charIdx + 1);
-        charIdx++;
-        if(charIdx >= line.cmd.length) { charIdx = 0; phase = 'result'; setTimeout(typeTerm, 300); return; }
-        setTimeout(typeTerm, 50 + Math.random() * 40);
-      } else {
-        const div = document.createElement('div');
-        div.className = 'terminal-line terminal-result';
-        div.textContent = line.result;
-        termBody.appendChild(div);
-        phase = 'cmd'; lineIdx++;
-        setTimeout(typeTerm, 600);
-      }
-    }
-    setTimeout(typeTerm, 800);
+        <article class="card" data-k="web">
+          <div class="meta"><span>Projet UNESCO · en équipe</span><span>sept. 2025 → janv. 2026</span></div>
+          <h3>Site web — la Grande Muraille de Chine</h3>
+          <p>Site responsive, inclusif et accessible pour présenter un site du patrimoine mondial de l'UNESCO.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Front-end en HTML5, CSS3 et JavaScript, responsive</li>
+              <li>Maquettes UI/UX sur Figma, respect des règles d'accessibilité</li>
+              <li>Persona utilisateur et contenus éditoriaux</li>
+              <li>Organisation en méthode agile, livraison dans les délais</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Figma</span><span class="tag">Accessibilité</span></div>
+        </article>
 
-    // THEME TOGGLE
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
-      document.querySelector('.theme-toggle').textContent = current === 'dark' ? '☾' : '☀';
-    }
+        <article class="card" data-k="python">
+          <div class="meta"><span>Projet universitaire</span><span>sept. → déc. 2025</span></div>
+          <h3>Wall Is You — jeu de puzzle</h3>
+          <p>Jeu de réflexion en Python inspiré de Baba Is You, avec une architecture modulaire.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Score, sauvegardes, menus interactifs et navigation</li>
+              <li>Grilles en matrices et algorithmes de parcours</li>
+              <li>Tests fonctionnels, correction de bugs et documentation technique</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Algorithmique</span><span class="tag">Tests</span></div>
+        </article>
 
-    // PROJECT MODAL
-    const projects = {
-      dhcp: {
-        title:'SAE Réseaux — Serveur DHCP sous Linux',
-        subtitle:'IUT Gustave Eiffel — Champs-sur-Marne | Oct. 2025 - Nov. 2025',
-        bullets:[
-          "Installation et configuration d'un serveur DHCP sous Linux dans un environnement simulé avec Netkit",
-          "Mise en place d'une topologie réseau complète : serveur + 4 machines clientes, attribution automatique d'adresses IP",
-          "Analyse des échanges réseau avec Wireshark : trames DHCP Discover, Offer, Request et Ack",
-          "Gestion du renouvellement de bail et configuration d'adresses IP fixes pour certaines machines"
-        ],
-        techs:['Linux','DHCP','Netkit','Wireshark','TCP/IP']
-      },
-      medical: {
-        title:'Centre Médical — Gestion des dépôts de biens',
-        subtitle:'IUT Gustave Eiffel — Champs-sur-Marne | Mars 2025 - Mai 2025',
-        bullets:[
-          "Conception et administration d'une base de données PostgreSQL : schéma relationnel, contraintes d'intégrité, index",
-          "Mise en place de la sécurité : authentification, hachage des mots de passe (bcrypt), protection CSRF, requêtes préparées contre l'injection SQL",
-          "Gestion de la concurrence et des transactions : BEGIN/COMMIT/ROLLBACK, verrouillage SELECT FOR UPDATE",
-          "Déploiement et mise en production du site sur le serveur de l'université, en travail de binôme"
-        ],
-        techs:['PostgreSQL','Sécurité','bcrypt','CSRF','Transactions','SQL']
-      },
-      bdd: {
-        title:'Projet Base de Données Relationnelle',
-        subtitle:'IUT Gustave Eiffel — Champs-sur-Marne | Sept. 2025 - Nov. 2025',
-        bullets:[
-          "Modélisation conceptuelle (MCD) et logique (MLD) d'une base de données complète",
-          "Création des tables, définition des contraintes d'intégrité et des relations entre entités",
-          "Rédaction et optimisation de requêtes SQL : jointures, agrégats et sous-requêtes via phpMyAdmin"
-        ],
-        techs:['SQL','MCD','MLD','phpMyAdmin','MariaDB']
-      },
-      unesco: {
-        title:'Projet UNESCO — Site Web Muraille de Chine',
-        subtitle:'IUT Gustave Eiffel — Champs-sur-Marne | Sept. 2025 - Janv. 2026',
-        bullets:[
-          "Développement frontend d'un site web responsive, inclusif et accessible en HTML5, CSS3 et JavaScript",
-          "Conception et intégration de maquettes UI/UX sur Figma, en respectant les normes d'accessibilité web",
-          "Rédaction de contenus éditoriaux et création d'un persona utilisateur pour orienter l'ergonomie",
-          "Travail collaboratif en méthode agile : coordination des tâches, respect des délais et livraison dans les temps"
-        ],
-        techs:['HTML5','CSS3','JavaScript','Figma','UI/UX','Agile']
-      }
-    };
+        <article class="card" data-k="python">
+          <div class="meta"><span>SAE 1.01 / 1.02</span><span>2025</span></div>
+          <h3>Donjon — jeu d'exploration</h3>
+          <p>Un aventurier parcourt un donjon de salles que l'on peut faire pivoter, affronte des dragons et cherche la sortie.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Logique (modèle) séparée de l'affichage (interface graphique)</li>
+              <li>Donjon en grille 2D, salles décrites par leurs quatre portes, rotation à 90°</li>
+              <li>Combats selon les niveaux, déplacement aléatoire des dragons</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">Algorithmique</span></div>
+          <div class="links"><a href="https://github.com/Skerious/SAE-Donjon" target="_blank" rel="noopener">Voir le code ↗</a></div>
+        </article>
 
-    function openProject(id) {
-      const p = projects[id]; if(!p) return;
-      let html = '<h2 class="modal-title">' + p.title + '</h2>';
-      html += '<div class="modal-subtitle">' + p.subtitle + '</div>';
-      p.bullets.forEach(b => { html += '<div class="modal-bullet">' + b + '</div>'; });
-      html += '<div class="modal-techs">';
-      p.techs.forEach(t => { html += '<span>' + t + '</span>'; });
-      html += '</div>';
-      document.getElementById('modalBody').innerHTML = html;
-      document.getElementById('projectModal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeProject() {
-      document.getElementById('projectModal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    document.addEventListener('keydown', e => { if(e.key==='Escape') closeProject(); });
+        <article class="card" data-k="bdd">
+          <div class="meta"><span>Projet universitaire</span><span>sept. → nov. 2025</span></div>
+          <h3>Base de données relationnelle</h3>
+          <p>Conception complète d'une base, du modèle conceptuel aux requêtes.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Modélisation MCD puis MLD</li>
+              <li>Tables, contraintes d'intégrité et relations entre entités</li>
+              <li>Requêtes SQL : jointures, agrégats, sous-requêtes, sous phpMyAdmin et MariaDB</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">SQL</span><span class="tag">MCD / MLD</span><span class="tag">MariaDB</span><span class="tag">phpMyAdmin</span></div>
+        </article>
 
-    // CAROUSEL
-    let currentSlide = 0;
-    const track = document.getElementById('carouselTrack');
-    const cards = track.querySelectorAll('.carousel-card');
-    const dotsContainer = document.getElementById('carouselDots');
-    
-    cards.forEach((_, i) => {
-      const dot = document.createElement('div');
-      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      dot.onclick = () => goToSlide(i);
-      dotsContainer.appendChild(dot);
-    });
+        <article class="card" data-k="reseau">
+          <div class="meta"><span>SAE Réseaux</span><span>oct. → nov. 2025</span></div>
+          <h3>Serveur DHCP sous Linux</h3>
+          <p>Mise en place d'un serveur DHCP dans un réseau simulé avec Netkit.</p>
+          <details>
+            <summary>Détails</summary>
+            <ul>
+              <li>Topologie : un serveur et quatre machines clientes, adresses attribuées automatiquement</li>
+              <li>Analyse des trames DHCP (Discover, Offer, Request, Ack) avec Wireshark</li>
+              <li>Renouvellement de bail et adresses IP fixes</li>
+            </ul>
+          </details>
+          <div class="tags"><span class="tag">Linux / Debian</span><span class="tag">DHCP</span><span class="tag">Netkit</span><span class="tag">Wireshark</span></div>
+        </article>
+      </div>
+      <p class="intro" id="none" hidden style="margin-top:20px">Aucun projet dans ce domaine pour l'instant.</p>
+    </div>
+  </section>
 
-    function goToSlide(n) {
-      currentSlide = n;
-      track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
-      document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-    }
+  <section id="competences">
+    <div class="wrap">
+      <span class="eyebrow">Compétences</span>
+      <h2 class="title">Ce que je sais faire</h2>
+      <p class="intro">Acquis en cours et en projets à l'IUT.</p>
+      <div class="skills">
+        <div class="skill"><h3>Développement web</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP 8</span></div><p>Sites responsives et accessibles, applications web côté serveur.</p></div>
+        <div class="skill"><h3>Sécurité web</h3><div class="tags"><span class="tag">bcrypt</span><span class="tag">CSRF</span><span class="tag">Requêtes préparées</span><span class="tag">Sessions et rôles</span></div><p>Authentification et protection contre les failles courantes.</p></div>
+        <div class="skill"><h3>Programmation</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span></div><p>Programmation objet et procédurale, algorithmique, tests.</p></div>
+        <div class="skill"><h3>Bases de données</h3><div class="tags"><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">MariaDB</span><span class="tag">MCD / MLD</span></div><p>Modélisation, contraintes, transactions, requêtes avancées.</p></div>
+        <div class="skill"><h3>Systèmes et réseaux</h3><div class="tags"><span class="tag">Linux / Debian</span><span class="tag">DHCP</span><span class="tag">Netkit</span><span class="tag">Wireshark</span></div><p>Installation et administration, analyse de trafic.</p></div>
+        <div class="skill"><h3>Outils</h3><div class="tags"><span class="tag">Git / GitHub</span><span class="tag">VS Code</span><span class="tag">Eclipse</span><span class="tag">Figma</span><span class="tag">phpMyAdmin</span></div><p>Travail en équipe, maquettes, gestion de versions.</p></div>
+      </div>
+    </div>
+  </section>
 
-    function slideCarousel(dir) {
-      let next = currentSlide + dir;
-      if(next < 0) next = cards.length - 1;
-      if(next >= cards.length) next = 0;
-      goToSlide(next);
-    }
+  <section id="parcours" class="band">
+    <div class="wrap">
+      <span class="eyebrow">Parcours</span>
+      <h2 class="title">Formation</h2>
+      <div class="timeline">
+        <div class="step"><span class="when">2025 → 2028</span><div><h3>BUT Informatique, parcours développement</h3><p>IUT de Marne-la-Vallée, Université Gustave Eiffel (Champs-sur-Marne). Programmation, web, bases de données, algorithmique, systèmes et réseaux. Stage de S4 au printemps-été 2027.</p></div></div>
+        <div class="step"><span class="when">2023 → 2025</span><div><h3>Bac STI2D, spécialité SIN, mention Bien</h3><p>Lycée Gustave Eiffel, Gagny. Systèmes d'information et numérique.</p></div></div>
+      </div>
+    </div>
+  </section>
 
-    // Swipe support
-    let touchStartX = 0;
-    track.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
-    track.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if(Math.abs(diff) > 50) slideCarousel(diff > 0 ? 1 : -1);
-    });
+  <section id="cv">
+    <div class="wrap cvbox">
+      <div>
+        <span class="eyebrow">CV</span>
+        <h2 class="title">Mon CV en une page</h2>
+        <p class="intro" style="margin:0">Format PDF, à jour pour la recherche de stage 2027.</p>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="cv/OUBOUZID-Djibril-CV.pdf" target="_blank" rel="noopener">Ouvrir le CV</a>
+        <a class="btn line" href="cv/OUBOUZID-Djibril-CV.pdf" download="OUBOUZID Djibril CV.pdf">Télécharger</a>
+      </div>
+    </div>
+  </section>
 
-  </script>
+  <section id="contact" class="band">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 class="title">Parlons de votre stage</h2>
+      <p class="intro">Je réponds rapidement, par mail ou par téléphone.</p>
+      <div class="contact">
+        <div class="ct"><small>Mail</small><a href="mailto:djibril.obz@gmail.com">djibril.obz@gmail.com</a><button class="copy" type="button" data-copy="djibril.obz@gmail.com">Copier</button></div>
+        <div class="ct"><small>Téléphone</small><a href="tel:+33660802618">06 60 80 26 18</a><button class="copy" type="button" data-copy="06 60 80 26 18">Copier</button></div>
+        <div class="ct"><small>GitHub</small><a href="https://github.com/Skerious" target="_blank" rel="noopener">github.com/Skerious</a></div>
+        <div class="ct"><small>Ville</small><span>Montfermeil (93), Île-de-France</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Djibril OUBOUZID · BUT Informatique, IUT de Marne-la-Vallée</div></footer>
+
+<script>
+(() => {
+  // Thème : suit le système, le bouton force l'autre thème et s'en souvient.
+  const root = document.documentElement, KEY = "theme";
+  try { const t = localStorage.getItem(KEY); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
+  });
+
+  // Filtres de projets. Un lien comme …/#php ouvre directement la sélection PHP (utile dans une candidature).
+  const cards = [...document.querySelectorAll("#grid .card")], chips = [...document.querySelectorAll("#filters .chip")];
+  function apply(f) {
+    if (!chips.some(c => c.dataset.f === f)) f = "tous";
+    chips.forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f));
+    let n = 0;
+    cards.forEach(c => { const on = f === "tous" || c.dataset.k.split(" ").includes(f); c.hidden = !on; if (on) n++; });
+    document.getElementById("none").hidden = n > 0;
+  }
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    apply(b.dataset.f);
+    history.replaceState(null, "", b.dataset.f === "tous" ? location.pathname : "#" + b.dataset.f);
+  });
+  const fromHash = () => { const h = location.hash.slice(1); if (chips.some(c => c.dataset.f === h)) { apply(h); document.getElementById("projets").scrollIntoView(); } };
+  addEventListener("hashchange", fromHash); fromHash();
+
+  // Boutons « Copier »
+  document.addEventListener("click", async e => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copié"; }
+    catch (err) { b.textContent = b.dataset.copy; }
+    setTimeout(() => { b.textContent = "Copier"; }, 1800);
+  });
+})();
+</script>
 </body>
 </html>
